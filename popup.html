@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlexyPe Store Diagnostics</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app" class="loading-state">
+    <header>
+      <h1>FlexyPe Diagnostics</h1>
+      <div id="loader" class="loader"></div>
+    </header>
+
+    <div id="error-container" class="hidden">
+      <p id="error-message">This doesn't look like a Shopify store.</p>
+    </div>
+
+    <main id="content-container" class="hidden">
+      <section id="section-store-info">
+        <h2>Store Info</h2>
+        <div class="info-grid">
+          <div class="info-item"><span class="label">Store URL</span><span id="val-store-url" class="value">-</span></div>
+          <div class="info-item"><span class="label">Shopify Domain</span><span id="val-shopify-domain" class="value">-</span></div>
+          <div class="info-item"><span class="label">Shop Name</span><span id="val-shop-name" class="value">-</span></div>
+          <div class="info-item"><span class="label">Currency</span><span id="val-currency" class="value">-</span></div>
+          <div class="info-item"><span class="label">Country</span><span id="val-country" class="value">-</span></div>
+          <div class="info-item"><span class="label">Locale</span><span id="val-locale" class="value">-</span></div>
+          <div class="info-item"><span class="label">Theme</span><span id="val-theme-name" class="value">-</span></div>
+          <div class="info-item"><span class="label">Page Type</span><span id="val-current-page" class="value">-</span></div>
+        </div>
+      </section>
+
+      <section id="section-flexype-products">
+        <h2>FlexyPe Products</h2>
+        <div id="products-list" class="list-container">
+          <!-- Filled via JS -->
+        </div>
+      </section>
+
+      <section id="section-disabled-integrations">
+        <h2>Disabled Integrations</h2>
+        <div id="disabled-list" class="list-container">
+          <!-- Filled via JS -->
+        </div>
+      </section>
+
+      <section id="section-third-party-apps">
+        <h2>Third-Party Apps</h2>
+        <div id="apps-list" class="list-container">
+          <!-- Filled via JS -->
+        </div>
+      </section>
+
+      <section id="section-storefront-features">
+        <h2>Storefront Features</h2>
+        <div class="features-grid" id="features-grid">
+          <!-- Filled via JS -->
+        </div>
+      </section>
+
+      <section id="section-configuration" class="hidden">
+        <h2>Configuration</h2>
+        <button id="fetch-config-btn" class="btn">Fetch Configurations</button>
+        <div id="config-loader" class="loader hidden"></div>
+        <div id="config-results" class="config-container hidden">
+          <!-- Filled via JS -->
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

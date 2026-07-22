@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "FlexyPe Store Diagnostics",
+  "version": "1.0.0",
+  "description": "Instant Shopify storefront diagnostics for FlexyPe Sales & Support.",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://localhost:4000/*"
+  ]
+}
