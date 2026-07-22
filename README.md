@@ -1,25 +1,26 @@
 # FlexyPe Store Diagnostics
 
-Chrome extension that scans the current Shopify tab and reports FlexyPe product status, disabled integrations, other installed apps, and storefront features. Built so FlexyPe Sales/Support don't have to dig through dev tools by hand.
+Chrome extension that scans the current Shopify tab and reports FlexyPe product status, disabled integrations, other installed apps, and a few storefront features. Built so FlexyPe Sales/Support don't have to dig through dev tools by hand.
 
 ## Setup
 
-1. Open Chrome and navigate to `chrome://extensions/`
-2. Enable **Developer mode**
-3. Click **Load unpacked** and select this directory (`flexype-store-diagnostics`)
-
-### Mock Config Server (Optional)
-
-Runs a local server to test the configuration viewer feature.
-
 ```bash
+git clone https://github.com/Abhyoday-001/flexype-store-diagnostics.git
+cd flexype-store-diagnostics
+
+# Start the mock config server (optional)
 cd mock-config-server
 node server.js
 ```
 
+To install the extension:
+1. Navigate to `chrome://extensions/`
+2. Enable Developer mode
+3. Click "Load unpacked" and select the `flexype-store-diagnostics` directory
+
 ## Detection Approach
 
-The extension uses a weighted multi-signal scoring system to detect integrations. It evaluates DOM elements, `window` globals, and network resource timings. Signals are weighted by confidence; a score of 3 or higher indicates an active installation. See `SIGNALS.md` for the exact ground-truth signals extracted from the reference stores.
+The extension uses a weighted multi-signal scoring system evaluating DOM elements, `window` globals, and network resource timings (`performance.getEntriesByType('resource')`). A score of >= 3 indicates active detection, 1-2 indicates possible installation, and 0 with traces in comments or disabled snippets flags the product as disabled. See `SIGNALS.md` for the ground-truth signals extracted from reference stores.
 
 ## Architectural Decisions
 
